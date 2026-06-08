@@ -27,8 +27,8 @@ importers:
         specifier: ^1.11.21
         version: 1.11.21
       element-plus:
-        specifier: 2.14.0
-        version: 2.14.0(vue@3.5.35(typescript@6.0.3))
+        specifier: 2.14.1
+        version: 2.14.1(vue@3.5.35(typescript@6.0.3))
       pinia:
         specifier: ^3.0.4
         version: 3.0.4(typescript@6.0.3)(vue@3.5.35(typescript@6.0.3))
@@ -986,8 +986,8 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
-  element-plus@2.14.0:
-    resolution: {integrity: sha512-POgH+TtoreaEKWqYYAVQyE6i8rQMEFqAEublyF29dBA5yASWPLKY6EzfeqBTr2Uv26mPss4vSrMrNPyaK7LX5w==}
+  element-plus@2.14.1:
+    resolution: {integrity: sha512-UFnm1+BckNi+azkKJ7L32q1uXs9ekr99Z9pWTQPeDR05jqEWUwQq51ro4kZMVrANbjknX3Z7ukCZwTi2T6Tr9A==}
     peerDependencies:
       vue: ^3.3.7
 
@@ -3068,7 +3068,7 @@ snapshots:
       minimatch: 9.0.9
       semver: 7.8.1
 
-  element-plus@2.14.0(vue@3.5.35(typescript@6.0.3)):
+  element-plus@2.14.1(vue@3.5.35(typescript@6.0.3)):
     dependencies:
       '@ctrl/tinycolor': 4.2.0
       '@element-plus/icons-vue': 2.3.2(vue@3.5.35(typescript@6.0.3))
