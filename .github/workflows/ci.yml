@@ -15,7 +15,7 @@ jobs:
       matrix:
         node: [24]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -132,7 +132,7 @@ jobs:
       STACKRIVET_SECURITY_ALLOW_SEED_ADMIN: "true"
       E2E_API_PROXY: http://127.0.0.1:8080
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
