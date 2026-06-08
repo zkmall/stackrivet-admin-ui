@@ -27,7 +27,7 @@
     "@fontsource/inter": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@vueuse/core": "^14.3.0",
-    "axios": "^1.16.1",
+    "axios": "^1.17.0",
     "dayjs": "^1.11.21",
     "element-plus": "2.14.0",
     "pinia": "^3.0.4",
