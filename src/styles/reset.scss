@@ -1,0 +1,43 @@
+// Modern reset · just enough to defeat browser defaults that fight the design system.
+//
+// All literal colors / font-families come from tokens.scss · per docs/development-standards.md.
+// §11 check 2 + check 4. The only exception is `font-family: inherit` on form controls,
+// which is the standard CSS reset technique (and the doc explicitly allows it).
+
+@use "@/styles/tokens.scss" as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: $font-family-sans;
+  font-size: $font-size-body;
+  line-height: 1.5;
+  color: $color-ink;
+  background-color: $color-canvas-soft;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+img, svg, video, canvas { display: block; max-width: 100%; }
+
+code, kbd, samp, pre {
+  font-family: $font-family-mono;
+}

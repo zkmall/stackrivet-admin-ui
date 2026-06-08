@@ -1,0 +1,188 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend · Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Set up Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - name: Show toolchain
+        run: |
+          node --version
+          pnpm --version
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check (vue-tsc strict)
+        run: pnpm typecheck
+
+      - name: Lint (eslint --max-warnings=0)
+        run: pnpm lint
+
+      - name: Build (vite production bundle)
+        run: pnpm build
+
+      - name: Design-system grep gates
+        run: |
+          # Engineering-governance §6: no raw hex / radius / font-family
+          # outside design tokens. Failing this gate means the admin UI is
+          # drifting back toward default Element Plus chrome.
+          set -e
+
+          echo "::group::No raw hex outside tokens.scss + DesignSystemView"
+          # Match ONLY real hex-color lengths (3/6/8) at a word boundary. A
+          # broader '#[0-9A-Fa-f]{3,8}' false-positives on Vue slot syntax
+          # #default / #header (#defa = 4 hex chars), so the pattern is
+          # tightened to the exact color lengths here.
+          violations=$(grep -rEn '#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b' src/ \
+            --include='*.vue' --include='*.scss' --include='*.ts' \
+            | grep -v 'src/styles/tokens.scss' \
+            | grep -v 'src/views/DesignSystemView.vue' \
+            || true)
+          if [ -n "$violations" ]; then
+            echo "$violations"
+            echo "::error::Raw hex literals found outside tokens.scss / DesignSystemView. See docs/development-standards.md."
+            exit 1
+          fi
+          echo "::endgroup::"
+
+          echo "::group::No raw border-radius outside tokens.scss"
+          violations=$(grep -rEn 'border-radius:\s*[0-9]+px' src/ \
+            --include='*.vue' --include='*.scss' \
+            | grep -v 'src/styles/tokens.scss' \
+            || true)
+          if [ -n "$violations" ]; then
+            echo "$violations"
+            echo "::error::Raw px border-radius outside tokens.scss. Use \$radius-* tokens."
+            exit 1
+          fi
+          echo "::endgroup::"
+
+          echo "::group::No inline font-family outside tokens.scss / fonts.scss"
+          violations=$(grep -rEn 'font-family:' src/ \
+            --include='*.vue' --include='*.scss' \
+            | grep -vE 'src/styles/(tokens|fonts).scss' \
+            | grep -vE 'font-family: inherit' \
+            || true)
+          if [ -n "$violations" ]; then
+            echo "$violations"
+            echo "::error::Inline font-family outside tokens.scss / fonts.scss. Use \$font-family-* tokens."
+            exit 1
+          fi
+          echo "::endgroup::"
+
+      - name: Unit tests (vitest)
+        run: pnpm test   # blocking: suite is non-empty (locales + auth, 4 tests passing as of 2026-06-01)
+
+  # End-to-end: builds + boots the real backend (sibling stackrivet-server)
+  # against a MySQL 8.4 service, then runs the Playwright suite across chromium,
+  # firefox and webkit. Locally verified green (13 tests · 3 browsers, 2026-06-01).
+  # This job needs the backend source as the STACKRIVET_SERVER_GIT_URL secret,
+  # for example https://github.com/zkmall/stackrivet-server.git.
+  #
+  # Skipped on fork PRs: forks cannot read repository secrets, so the backend
+  # clone would fail. The lint / type-check / unit-test / build jobs above stay
+  # blocking for every PR; E2E runs on pushes and same-repo PRs where the secret
+  # is available. (A fork can run it by setting STACKRIVET_SERVER_GIT_URL in its
+  # own repo and pushing a branch.)
+  e2e:
+    name: E2E · Playwright (chromium/firefox/webkit)
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: stackrivet
+          MYSQL_DATABASE: stackrivet
+          MYSQL_USER: stackrivet
+          MYSQL_PASSWORD: stackrivet
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root -pstackrivet"
+          --health-interval=5s --health-timeout=3s --health-retries=20
+    env:
+      STACKRIVET_DB_HOST: 127.0.0.1
+      STACKRIVET_DB_USER: stackrivet
+      STACKRIVET_DB_PASSWORD: stackrivet
+      STACKRIVET_SECURITY_ALLOW_SEED_ADMIN: "true"
+      E2E_API_PROXY: http://127.0.0.1:8080
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Build the backend (sibling stackrivet-server)
+        run: |
+          git clone --depth 1 "${{ secrets.STACKRIVET_SERVER_GIT_URL }}" /tmp/server
+          mvn -B -ntp -f /tmp/server/pom.xml -pl stackrivet-app -am package -DskipTests
+
+      - name: Boot the backend on :8080
+        run: |
+          java -jar /tmp/server/stackrivet-app/target/stackrivet-app.jar \
+            --spring.profiles.active=ci-mysql --server.port=8080 > /tmp/backend.log 2>&1 &
+          ok=0
+          for i in $(seq 1 60); do
+            TOKEN=$(curl -s -X POST http://127.0.0.1:8080/api/v1/auth/login -H 'Content-Type: application/json' -d '{"username":"admin","password":"stackrivet2026"}' | sed -n 's/.*"accessToken":"\([^"]*\)".*/\1/p')
+            if [ -n "$TOKEN" ] && [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/v1/me -H "Authorization: Bearer $TOKEN")" = "200" ]; then ok=1; echo "backend ready"; break; fi
+            sleep 3
+          done
+          if [ "$ok" != "1" ]; then echo "backend never became ready:"; tail -80 /tmp/backend.log; exit 1; fi
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+
+      - name: Run Playwright e2e
+        run: pnpm e2e
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

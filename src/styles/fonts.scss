@@ -1,0 +1,22 @@
+// Self-hosted webfonts · imported once at the top of src/styles/index.scss.
+//
+// Why this file exists:
+//   docs/development-standards.md lists fonts.scss as one of the required
+//   files. The index.html <link rel="stylesheet" href="fonts.googleapis.com/..."> is a
+//   convenience for online dev, but offline / intranet / regulated
+//   deployments cannot reach Google CDN. This file pulls Inter and JetBrains Mono from
+//   the @fontsource/* packages so Vite bundles the woff2 assets into dist/assets/ at
+//   build time, and the admin shell renders correctly without any external network.
+//
+// @fontsource/inter version 5.2.8, weights 400 / 500 / 600 / 700 (latin subset, ~96KB).
+// @fontsource/jetbrains-mono version 5.2.8, weights 400 / 500 (latin subset, ~43KB).
+// Total self-hosted woff2 ~139KB · acceptable for an admin SPA.
+//
+// Match docs/development-standards.md (Inter weight scale + JetBrains Mono).
+
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";

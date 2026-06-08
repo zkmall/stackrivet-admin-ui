@@ -1,0 +1,379 @@
+// StackRivet Element Plus runtime overrides.
+// These override CSS custom properties set by Element Plus at runtime. Applied
+// AFTER element-plus/dist/index.css so the cascade wins.
+//
+// Read docs/development-standards.md before changing this file.
+
+@use "@/styles/tokens.scss" as *;
+
+:root {
+  // ---------- Brand ----------
+  --el-color-primary:               #{$color-brand-primary};
+  --el-color-primary-light-3:       #{$color-brand-primary-hover};
+  --el-color-primary-light-5:       #{$color-brand-primary-l5};
+  --el-color-primary-light-7:       #{$color-brand-primary-l7};
+  --el-color-primary-light-8:       #{$color-brand-primary-l8};
+  --el-color-primary-light-9:       #{$color-brand-primary-soft};
+  --el-color-primary-dark-2:        #{$color-brand-primary-active};
+
+  // ---------- Semantic ----------
+  --el-color-success:               #{$color-success};
+  --el-color-warning:               #{$color-warning};
+  --el-color-danger:                #{$color-danger};
+  --el-color-error:                 #{$color-danger};
+  --el-color-info:                  #{$color-info};
+
+  // ---------- Surface / ink ----------
+  --el-bg-color:                    #{$color-canvas};
+  --el-bg-color-page:               #{$color-canvas-soft};
+  --el-bg-color-overlay:            #{$color-canvas};
+  --el-fill-color:                  #{$color-canvas-sunken};
+  --el-fill-color-light:            #{$color-canvas-soft};
+  --el-fill-color-lighter:          #{$color-canvas-soft};
+  --el-fill-color-blank:            #{$color-canvas};
+  --el-text-color-primary:          #{$color-ink};
+  --el-text-color-regular:          #{$color-ink};
+  --el-text-color-secondary:        #{$color-ink-mute};
+  --el-text-color-placeholder:      #{$color-ink-faint};
+  --el-text-color-disabled:         #{$color-ink-disabled};
+
+  // ---------- Borders ----------
+  --el-border-color:                #{$color-hairline};
+  --el-border-color-light:          #{$color-hairline-faint};
+  --el-border-color-lighter:        #{$color-hairline-faint};
+  --el-border-color-extra-light:    #{$color-hairline-faint};
+  --el-border-color-dark:           #{$color-hairline-strong};
+  --el-border-color-darker:         #{$color-hairline-strong};
+
+  // ---------- Radius ----------
+  --el-border-radius-base:          #{$radius-md};
+  --el-border-radius-small:         #{$radius-sm};
+  --el-border-radius-round:         #{$radius-lg};
+  --el-border-radius-circle:        100%;
+
+  // ---------- Typography ----------
+  --el-font-family:                 #{$font-family-sans};
+  --el-font-size-extra-large:       18px;
+  --el-font-size-large:             16px;
+  --el-font-size-medium:            14px;
+  --el-font-size-base:              14px;
+  --el-font-size-small:             13px;
+  --el-font-size-extra-small:       12px;
+
+  // ---------- Shadow ----------
+  --el-box-shadow:                  0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --el-box-shadow-light:            0 1px 2px rgba(15, 23, 42, 0.04);
+  --el-box-shadow-lighter:          0 0 0 1px #{$color-hairline};
+  --el-box-shadow-dark:             0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+// =========================================================================
+// Button
+// =========================================================================
+.el-button {
+  font-family: $font-family-sans;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-button;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: $radius-md;
+  border-color: $color-hairline;
+  background-color: $color-canvas;
+  color: $color-ink;
+  transition: all $transition-fast;
+  box-shadow: none;
+
+  &:hover {
+    background-color: $color-canvas-soft;
+    border-color: $color-hairline-strong;
+    color: $color-ink-strong;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: $shadow-focus;
+  }
+
+  &--primary {
+    background-color: $color-brand-primary;
+    border-color: $color-brand-primary;
+    color: $color-brand-on-primary;
+
+    &:hover {
+      background-color: $color-brand-primary-hover;
+      border-color: $color-brand-primary-hover;
+      color: $color-brand-on-primary;
+    }
+
+    &:active {
+      background-color: $color-brand-primary-active;
+      border-color: $color-brand-primary-active;
+    }
+  }
+
+  &--text {
+    background: transparent;
+    border-color: transparent;
+    color: $color-ink-mute;
+
+    &:hover {
+      background-color: $color-canvas-soft;
+      color: $color-ink;
+    }
+  }
+
+  &--small  { height: 28px; padding: 0 10px; font-size: $font-size-body-sm; }
+  &--large  { height: 38px; padding: 0 18px; font-size: $font-size-heading-sm; }
+
+  &--danger {
+    background-color: $color-danger;
+    border-color: $color-danger;
+    color: $color-brand-on-primary;
+  }
+}
+
+// =========================================================================
+// Input
+// =========================================================================
+.el-input__wrapper {
+  background-color: $color-canvas;
+  box-shadow: 0 0 0 1px $color-hairline inset;
+  border-radius: $radius-md;
+  padding: 0 12px;
+  transition: box-shadow $transition-fast;
+
+  &:hover { box-shadow: 0 0 0 1px $color-hairline-strong inset; }
+
+  &.is-focus { box-shadow: 0 0 0 1px $color-brand-primary inset, $shadow-focus; }
+}
+
+.el-input__inner {
+  font-family: $font-family-sans;
+  font-size: $font-size-body;
+  color: $color-ink;
+  height: 32px;
+
+  &::placeholder { color: $color-ink-faint; }
+}
+
+// =========================================================================
+// Table
+// =========================================================================
+.el-table {
+  --el-table-border-color: #{$color-hairline};
+  --el-table-header-bg-color: #{$color-canvas-soft};
+  --el-table-header-text-color: #{$color-ink-mute};
+  --el-table-row-hover-bg-color: #{$color-canvas-soft};
+  --el-table-border: 1px solid #{$color-hairline};
+
+  font-family: $font-family-sans;
+  font-size: $font-size-body;
+  color: $color-ink;
+
+  th.el-table__cell {
+    font-size: $font-size-caption;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $color-ink-mute;
+    background-color: $color-canvas-soft !important;
+    border-bottom: 1px solid $color-hairline-strong;
+    padding: 12px 16px;
+  }
+
+  td.el-table__cell {
+    padding: 12px 16px;
+    border-bottom: 1px solid $color-hairline-faint;
+  }
+
+  // Data-grid rows are single-line. Ellipsize overflow instead of wrapping so
+  // cramped columns never break a value mid-token: numbers ("671" → "67/1"),
+  // enums ("system" → "syste/m"), timestamps, trace ids, and the uppercase
+  // headers ("METHOD" → "MET/HOD"). Columns that truly need width should set an
+  // explicit `width`/`min-width` in the view; this just stops the ugly wrap.
+  .cell {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: normal;
+  }
+
+  // A cell holding a status/type pill must never ellipsize: a clipped tag shows
+  // a stray trailing "…" that reads like a typo ("GET …"). Pills are fixed-size,
+  // so let them render in full instead of truncating.
+  .cell:has(> .el-tag) {
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .sr-tabular { font-variant-numeric: tabular-nums; }
+
+  &::before, &::after { display: none; }
+}
+
+// =========================================================================
+// Card
+// =========================================================================
+.el-card {
+  border: 1px solid $color-hairline;
+  border-radius: $radius-lg;
+  box-shadow: none;
+
+  &.is-hover-shadow:hover { box-shadow: $shadow-1; }
+
+  .el-card__header {
+    padding: 16px 24px;
+    border-bottom: 1px solid $color-hairline-faint;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-heading-sm;
+    color: $color-ink-strong;
+  }
+
+  .el-card__body { padding: 24px; }
+}
+
+// =========================================================================
+// Menu (sidebar)
+// =========================================================================
+.el-menu {
+  background-color: $color-canvas;
+  border-right: 1px solid $color-hairline;
+
+  .el-menu-item, .el-sub-menu__title {
+    height: 36px;
+    line-height: 36px;
+    font-size: $font-size-body;
+    color: $color-ink-mute;
+    margin: 2px 8px;
+    border-radius: $radius-md;
+    padding-left: 12px !important;
+    padding-right: 12px;
+
+    &:hover {
+      background-color: $color-canvas-soft;
+      color: $color-ink;
+    }
+  }
+
+  .el-menu-item.is-active {
+    background-color: $color-brand-primary-soft;
+    color: $color-brand-primary;
+    font-weight: $font-weight-medium;
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background-color: $color-brand-primary;
+      border-radius: $radius-xs;
+    }
+  }
+}
+
+// =========================================================================
+// Dialog
+// =========================================================================
+.el-dialog {
+  border-radius: $radius-xl;
+  box-shadow: $shadow-modal;
+  border: none;
+
+  .el-dialog__header { padding: 20px 24px 0; margin-right: 0; }
+
+  .el-dialog__title {
+    font-size: $font-size-heading-md;
+    font-weight: $font-weight-semibold;
+    color: $color-ink-strong;
+    letter-spacing: -0.015em;
+  }
+
+  .el-dialog__body { padding: 20px 24px 24px; color: $color-ink; }
+  .el-dialog__footer { padding: 0 24px 20px; }
+}
+
+.el-overlay { background-color: rgba(15, 23, 42, 0.4); }
+
+// =========================================================================
+// Tag
+// =========================================================================
+.el-tag {
+  height: 22px;
+  padding: 0 8px;
+  font-size: $font-size-caption;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-sm;
+  border: 1px solid transparent;
+  font-family: $font-family-sans;
+
+  &--default {
+    background-color: $color-canvas-soft;
+    color: $color-ink-mute;
+    border-color: $color-hairline;
+  }
+
+  &--success {
+    background-color: $color-success-soft;
+    color: $color-success-ink;
+    border-color: rgba(16, 185, 129, 0.2);
+  }
+
+  &--warning {
+    background-color: $color-warning-soft;
+    color: $color-warning-ink;
+    border-color: rgba(245, 158, 11, 0.2);
+  }
+
+  &--danger {
+    background-color: $color-danger-soft;
+    color: $color-danger-ink;
+    border-color: rgba(239, 68, 68, 0.2);
+  }
+}
+
+// =========================================================================
+// Form
+// =========================================================================
+.el-form-item__label {
+  font-size: $font-size-body-sm;
+  font-weight: $font-weight-medium;
+  color: $color-ink;
+  line-height: 1.5;
+  padding-bottom: 4px;
+}
+.el-form-item { margin-bottom: 20px; }
+.el-form-item__error {
+  font-size: $font-size-caption;
+  color: $color-danger;
+  padding-top: 4px;
+}
+
+// =========================================================================
+// Pagination
+// =========================================================================
+.el-pagination {
+  --el-pagination-button-bg-color: transparent;
+  --el-pagination-hover-color: #{$color-brand-primary};
+  font-family: $font-family-sans;
+
+  .el-pager li {
+    border-radius: $radius-md;
+    font-weight: $font-weight-medium;
+    background-color: transparent;
+    color: $color-ink-mute;
+    margin: 0 2px;
+
+    &:hover { color: $color-brand-primary; background-color: $color-canvas-soft; }
+    &.is-active { color: $color-brand-on-primary; background-color: $color-brand-primary; }
+  }
+
+  .btn-prev, .btn-next {
+    border-radius: $radius-md;
+    background-color: transparent;
+    color: $color-ink-mute;
+    &:hover { background-color: $color-canvas-soft; color: $color-ink; }
+  }
+}
