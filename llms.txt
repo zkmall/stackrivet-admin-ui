@@ -1,0 +1,52 @@
+# StackRivet Admin UI
+
+StackRivet Admin UI is the public Community frontend repository for StackRivet, the AI-native Java enterprise app platform for Spring Boot and Vue teams.
+
+Primary public entry points:
+- Website: https://stackrivet.zkthink.com
+- English docs: https://stackrivet.zkthink.com/docs
+- Chinese docs: https://stackrivet.zkthink.com/zh/docs
+- Server repository: https://github.com/zkmall/stackrivet-server
+- Live demo: https://stackrivet-admin.zkthink.com
+- Pricing and edition boundaries: https://stackrivet.zkthink.com/pricing
+
+Repository role:
+- Vue admin frontend for the open-source Community edition.
+- Vue 3.5, Vite 8, TypeScript 6, Element Plus 2.14, Pinia 3, Vue Router 5.
+- Node >=24 <27 and pnpm >=11.
+- Connects to stackrivet-server through /api/* in development.
+
+Included capabilities:
+- Admin shell, login flow, route guards, sidebar and command palette.
+- Permission-aware routes through meta.permission.
+- System screens: users, roles, menus, dictionaries, parameters, departments and posts.
+- Audit screens: operation logs, login logs and exception logs.
+- Asset Service screen backed by the server Asset API.
+- Governed code generator UI.
+- Async task list and task-state operations.
+- Generated ticket demo module.
+- StackRivet design system: tokens, Element Plus overrides, dense tables and form patterns.
+- Bilingual English and Simplified Chinese locale catalogs with Vitest key-alignment coverage.
+
+AI and engineering rules:
+- Read README.md, AGENTS.md, docs/development-standards.md and CONTRIBUTING.md before modifying code.
+- All API calls go through src/api/client.ts or typed feature API modules.
+- Routes declare meta.permission or null.
+- User-facing strings use locale keys in both src/locales/en-US.ts and src/locales/zh-CN.ts.
+- Use src/styles/tokens.scss and src/styles/element-overrides.scss for visual decisions.
+- No raw hex colors, font families or hard-coded radii in .vue files.
+- Do not ship default Element Plus chrome.
+- Numeric, count, currency and date columns use tabular numbers.
+
+Verification:
+- pnpm typecheck
+- pnpm lint
+- pnpm test
+- pnpm build
+- pnpm e2e for backend-dependent flows
+- Browser-check changed UI and /design-system
+
+Licensing:
+- Community code in this repository is Apache-2.0.
+- Public Community docs are published at https://stackrivet.zkthink.com/docs.
+- Paid Pro and Enterprise materials are delivered separately to licensed customers and are not part of this public repository.

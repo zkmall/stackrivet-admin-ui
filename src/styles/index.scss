@@ -1,0 +1,11 @@
+// StackRivet style entry — imported by main.ts before Element Plus base CSS.
+//
+// Order matters:
+//   1. fonts.scss   — self-hosted @font-face declarations (Inter, JetBrains Mono).
+//   2. reset.scss   — modern reset, sources color / font / size from tokens.
+//   3. tokens.scss  — design tokens exposed via @use *.
+//   4. utilities.scss — .sr-* helpers (tabular-nums, headings, surface helpers).
+@use "./fonts.scss";
+@use "./reset.scss";
+@use "./tokens.scss" as *;
+@use "./utilities.scss";

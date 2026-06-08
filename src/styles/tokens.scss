@@ -1,0 +1,148 @@
+// StackRivet design tokens (SCSS).
+// Source of truth: docs/development-standards.md and this file.
+// Every color / radius / spacing / font in the app MUST resolve through these tokens.
+// Hard-coded hex / px values in .vue files are forbidden and will be flagged in review.
+
+// =========================================================================
+// COLORS · Brand
+// =========================================================================
+$color-brand-primary:        #5E63E0;   // Deep lavender-indigo · single brand accent
+$color-brand-primary-hover:  #7176E8;
+$color-brand-primary-active: #4A4FC9;
+$color-brand-primary-soft:   #EDEDFA;
+$color-brand-on-primary:     #FFFFFF;
+
+// Element Plus intermediate brand tints · used by --el-color-primary-light-5/7/8.
+// Values mirror the public development standards exactly.
+$color-brand-primary-l5:     #9295EE;
+$color-brand-primary-l7:     #BABCF3;
+$color-brand-primary-l8:     #D5D7F7;
+
+// =========================================================================
+// COLORS · Light theme (admin app default)
+// =========================================================================
+$color-canvas:        #FFFFFF;
+$color-canvas-soft:   #FAFAFA;
+$color-canvas-sunken: #F4F5F7;
+$color-surface-1:     #FFFFFF;
+$color-surface-2:     #FAFAFA;
+
+$color-ink:          #0F172A;   // slate-900
+$color-ink-strong:   #020617;   // slate-950
+$color-ink-mute:     #64748B;   // slate-500
+$color-ink-faint:    #94A3B8;   // slate-400
+$color-ink-disabled: #CBD5E1;   // slate-300
+$color-ink-inverse:  #FFFFFF;
+
+$color-hairline:        #E2E8F0;   // slate-200 · default 1px border
+$color-hairline-strong: #CBD5E1;   // slate-300
+$color-hairline-faint:  #F1F5F9;   // slate-100
+
+// =========================================================================
+// COLORS · Dark theme (landing / marketing canvas)
+// =========================================================================
+$color-dark-canvas:          #0A0A0B;
+$color-dark-surface-1:       #141517;
+$color-dark-surface-2:       #1B1C1F;
+$color-dark-surface-3:       #25272A;
+$color-dark-ink:             #F8FAFC;
+$color-dark-ink-mute:        #94A3B8;
+$color-dark-hairline:        #27272A;
+$color-dark-hairline-strong: #3F3F46;
+
+// =========================================================================
+// COLORS · Semantic
+// =========================================================================
+$color-success:      #10B981;   // emerald-500
+$color-success-soft: #D1FAE5;
+$color-success-ink:  #047857;   // emerald-700
+
+$color-warning:      #F59E0B;   // amber-500
+$color-warning-soft: #FEF3C7;
+$color-warning-ink:  #92400E;   // amber-800
+
+$color-danger:       #EF4444;   // red-500
+$color-danger-soft:  #FEE2E2;
+$color-danger-ink:   #991B1B;   // red-800
+
+$color-info:         #3B82F6;   // blue-500
+$color-info-soft:    #DBEAFE;
+
+// =========================================================================
+// TYPOGRAPHY
+// =========================================================================
+$font-family-sans: "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-family-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+$font-size-display-xl: 56px;
+$font-size-display-lg: 40px;
+$font-size-display-md: 28px;
+$font-size-heading-lg: 22px;
+$font-size-heading-md: 18px;
+$font-size-heading-sm: 16px;
+$font-size-body-lg:    16px;
+$font-size-body:       14px;
+$font-size-body-sm:    13px;
+$font-size-caption:    12px;
+$font-size-button:     14px;
+$font-size-eyebrow:    12px;
+
+$font-weight-regular: 400;
+$font-weight-medium:  500;
+$font-weight-semibold: 600;
+$font-weight-bold:    700;
+
+// =========================================================================
+// SPACING (4px base unit)
+// =========================================================================
+$space-0: 0;
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+$space-8: 64px;
+$space-9: 96px;
+
+// =========================================================================
+// RADIUS
+// =========================================================================
+$radius-xs:   2px;
+$radius-sm:   4px;
+$radius-md:   6px;     // ALL buttons, inputs · StackRivet signature
+$radius-lg:   8px;     // Cards, panels · StackRivet signature
+$radius-xl:   12px;    // Prominent cards, modals
+$radius-2xl:  16px;    // Hero panels, large dialogs (rare)
+$radius-full: 9999px;  // Avatars, status pills (NEVER buttons)
+
+// =========================================================================
+// ELEVATION
+// =========================================================================
+$shadow-hairline:        0 0 0 1px $color-hairline;
+$shadow-hairline-strong: 0 0 0 1px $color-hairline-strong;
+$shadow-1:               0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+$shadow-popover:         0 4px 12px rgba(15, 23, 42, 0.08), 0 0 0 1px $color-hairline;
+$shadow-modal:           0 24px 48px rgba(15, 23, 42, 0.12), 0 0 0 1px $color-hairline;
+$shadow-focus:           0 0 0 3px rgba(94, 99, 224, 0.15);
+
+// =========================================================================
+// LAYOUT
+// =========================================================================
+$layout-sidebar-width:        220px;
+$layout-sidebar-collapsed:    64px;
+$layout-topbar-height:        56px;
+$layout-page-padding-y:       24px;
+$layout-page-padding-x:       32px;
+$layout-card-gap:             16px;
+// Typographic "measure": the max line-length for body/description text so long
+// help copy stays readable (~80 chars) while the data grids below stay full-width.
+$layout-text-measure:         720px;
+
+// =========================================================================
+// TRANSITIONS
+// =========================================================================
+$transition-fast:   120ms ease;
+$transition-normal: 200ms ease;
+$transition-slow:   320ms ease;

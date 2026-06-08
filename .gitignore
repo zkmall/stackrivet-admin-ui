@@ -1,0 +1,38 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+.eslintcache
+src/types/auto-imports.d.ts
+src/types/components.d.ts
+.auto-import.json
+.eslintrc-auto-import.json
+
+# Environment files (real values · do not commit · use .env.example as template)
+.env
+.env.local
+.env.*.local
+
+# Coverage + test artifacts
+coverage/
+.nyc_output/
+
+# Playwright e2e
+/test-results/
+/playwright-report/
+/blob-report/
+/e2e/.auth/
+/playwright/.cache/
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+.claude
+
+# --- Release tarballs (git archive output) ---
+release/
+/e2e/.artifacts/
